@@ -2,7 +2,7 @@
 
 **English** | [Türkçe](README.tr.md)
 
-[![skills.sh](https://skills.sh/b/bymustfa/playstore-review)](https://skills.sh/bymustfa/playstore-review)
+[![skills.sh](https://img.shields.io/badge/skills.sh-bymustfa%2Fplaystore--review-000000)](https://skills.sh/bymustfa/playstore-review)
 
 An agent skill that reviews an Android app before it goes to Google Play. It reads the project, checks it
 against the Play requirements that most often block a release, verifies each finding against the code, and
