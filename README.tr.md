@@ -53,7 +53,7 @@ references/console-checklist.md  kullanıcıya kalan Play Console maddeleri
 ## Katkı
 
 Katkı kuralları [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında, güvenlik açığı bildirimi [SECURITY.md](SECURITY.md)
-dosyasında (ikisi de İngilizce).
+dosyasında, davranış kuralları [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) dosyasında (hepsi İngilizce).
 
 ## Lisans
 

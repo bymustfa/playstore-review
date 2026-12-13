@@ -54,7 +54,7 @@ references/console-checklist.md  Play Console items for the user
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in
-[SECURITY.md](SECURITY.md).
+[SECURITY.md](SECURITY.md). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

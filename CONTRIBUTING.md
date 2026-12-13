@@ -3,6 +3,8 @@
 Thanks for helping. This repo is a set of instructions that AI agents follow on other people's machines, so every
 change is reviewed with that in mind.
 
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## What helps most
 
 - **A wrong, missing or outdated check.** Open an issue with the official source (the Apple or Google page) and, if
