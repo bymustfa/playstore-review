@@ -1,0 +1,32 @@
+name: Wrong, missing or outdated check
+description: A false alarm, a missed rejection cause, or a rule that has changed
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - False alarm
+        - Missed problem
+        - Outdated rule
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What the skill reported, and what you expected.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: Link to the Apple or Google page for the rule, if there is one.
+  - type: textarea
+    id: example
+    attributes:
+      label: Code or config that shows it
+      description: Remove secrets and private data first.
+      render: text

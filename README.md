@@ -1,5 +1,7 @@
 # playstore-review
 
+**English** | [Türkçe](README.tr.md)
+
 [![skills.sh](https://skills.sh/b/bymustfa/playstore-review)](https://skills.sh/bymustfa/playstore-review)
 
 An agent skill that reviews an Android app before it goes to Google Play. It reads the project, checks it
@@ -48,6 +50,11 @@ SKILL.md                         the procedure the agent follows
 references/play-checks.md        each Play check: requirement, how to verify, fix, source
 references/console-checklist.md  Play Console items for the user
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in
+[SECURITY.md](SECURITY.md).
 
 ## License
 
