@@ -2,7 +2,7 @@
 
 [English](README.md) | **Türkçe**
 
-[![skills.sh](https://skills.sh/b/bymustfa/playstore-review)](https://skills.sh/bymustfa/playstore-review)
+[![skills.sh](https://skills.sh/b/bymustfa/playstore-review)](https://skills.sh/bymustfa/playstore-review) [![installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbymustfa%2Fplaystore-review%2Fbadges%2Finstalls.json)](https://skills.sh/bymustfa/playstore-review/playstore-review)
 
 Bir Android uygulamasını Google Play'e çıkmadan önce inceleyen bir agent skill'i. Projeyi okur, onu bir sürümü en sık
 engelleyen Play gereksinimlerine göre kontrol eder, her bulguyu kodla doğrular ve kısa bir rapor verir: düzeltmesiyle

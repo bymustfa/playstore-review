@@ -1,0 +1,65 @@
+# Reads the skill's install count from its skills.sh page once a day and writes it,
+# in shields.io endpoint format, to installs.json on the `badges` branch.
+# The README badge reads that file. main is never touched.
+name: Install badge
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: install-badge
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read install count
+        run: |
+          set -euo pipefail
+          skill="${GITHUB_REPOSITORY#*/}"
+          curl -fsSL --max-time 30 "https://skills.sh/${GITHUB_REPOSITORY}/${skill}" -o page.html
+          python3 - page.html > installs.json <<'PY'
+          import json, re, sys
+          html = open(sys.argv[1], encoding="utf-8").read()
+          m = re.search(r"<span>Installs</span></div><div[^>]*>([^<]*)</div>", html)
+          if not m:
+              sys.exit("install count not found on the skills.sh page")
+          value = m.group(1).strip()
+          if value in ("", "-", "–", "—"):
+              value = "0"
+          if not re.fullmatch(r"[0-9][0-9.,]*[KMB]?", value):
+              sys.exit(f"unexpected install count: {value!r}")
+          print(json.dumps({"schemaVersion": 1, "label": "installs", "message": value, "color": "000000"}))
+          PY
+          cat installs.json
+
+      - name: Publish to the badges branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init -q out
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth 1 origin badges; then
+            git checkout -q -b badges FETCH_HEAD
+          else
+            git checkout -q --orphan badges
+          fi
+          cp ../installs.json installs.json
+          git add installs.json
+          if git diff --cached --quiet; then
+            echo "Install count unchanged."
+            exit 0
+          fi
+          git commit -q -m "Update install count"
+          git push -q origin badges
